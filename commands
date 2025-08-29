@@ -1,0 +1,11 @@
+SELECT pg_notify(
+  'user_email_changed',
+  json_build_object(
+    'operation', 'UPDATE',
+    'table', 'users',
+    'id', 123,
+    'old_email', 'old@example.com',
+    'new_email', 'new@example.com',
+    'changed_at', now()
+  )::text
+);
